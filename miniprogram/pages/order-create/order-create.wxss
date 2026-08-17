@@ -1,0 +1,146 @@
+/* 下单页 */
+
+/* 服务摘要 */
+.service-summary {
+  display: flex;
+  align-items: center;
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-3);
+}
+
+.ss-icon {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: var(--radius-md);
+  margin-right: var(--sp-3);
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+
+/* 下单页图标占位 */
+.ss-icon-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 46rpx;
+  font-weight: 700;
+  color: var(--text-2);
+  background: linear-gradient(135deg, var(--surface-2), #232342);
+}
+
+.ss-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ss-name {
+  display: block;
+  font-size: var(--fs-lg);
+  color: var(--text-1);
+  font-weight: 700;
+  margin-bottom: 10rpx;
+}
+
+.ss-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.ss-price .price-symbol {
+  color: var(--primary);
+}
+
+.ss-price-value {
+  color: var(--primary);
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.ss-unit {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  margin-left: 6rpx;
+}
+
+/* 表单区块 */
+.form-section {
+  margin-bottom: var(--sp-3);
+}
+
+.form-title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: var(--sp-2);
+  display: flex;
+  align-items: center;
+}
+
+.form-title-bar {
+  width: 8rpx;
+  height: 28rpx;
+  background: linear-gradient(180deg, var(--primary), var(--primary-2));
+  border-radius: var(--radius-full);
+  margin-right: 14rpx;
+}
+
+.input-placeholder {
+  color: var(--text-3);
+}
+
+.picker-empty {
+  color: var(--text-3);
+}
+
+.form-row-textarea {
+  align-items: flex-start;
+  padding-top: var(--sp-3);
+}
+
+.form-label-top {
+  padding-top: 10rpx;
+}
+
+/* 提交栏 */
+.total-info {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+.total-label {
+  font-size: var(--fs-md);
+  color: var(--text-2);
+}
+
+.total-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.total-price .price-symbol {
+  color: var(--primary);
+}
+
+.total-price-value {
+  color: var(--primary);
+  font-size: 52rpx;
+  font-weight: 800;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0 56rpx;
+  min-height: 88rpx;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 88rpx;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 53, 0.35);
+}
+
+.submit-btn::after {
+  border: none;
+}

@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="page-content">
+    <view class="page-title">设置</view>
+
+    <!-- 身份切换 -->
+    <view class="section-title">账号设置</view>
+    <view class="card menu-card card-press" bindtap="onSwitchRole">
+      <view class="menu-left">
+        <view class="menu-icon-wrap"><text class="menu-icon">🔄</text></view>
+        <view class="menu-text">
+          <text class="menu-label">切换身份</text>
+          <text class="menu-desc">当前：{{roleLabel}}</text>
+        </view>
+      </view>
+      <view class="menu-arrow-wrap"><text class="menu-arrow">›</text></view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="section-title">其他</view>
+    <view class="card menu-card logout-card card-press" bindtap="onLogout">
+      <view class="menu-left">
+        <view class="menu-icon-wrap logout-icon"><text class="menu-icon">🚪</text></view>
+        <view class="menu-text">
+          <text class="menu-label logout-text">退出登录</text>
+        </view>
+      </view>
+      <view class="menu-arrow-wrap"><text class="menu-arrow">›</text></view>
+    </view>
+  </view>
+</view>

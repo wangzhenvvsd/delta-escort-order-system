@@ -1,0 +1,109 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:if="{{order}}" class="page-content detail-box">
+    <!-- 状态卡 -->
+    <view class="status-card s-{{order.status}}">
+      <view class="status-glow"></view>
+      <view class="status-icon">
+        <text wx:if="{{order.status === 'pending'}}">⏳</text>
+        <text wx:elif="{{order.status === 'paid'}}">🕐</text>
+        <text wx:elif="{{order.status === 'accepted'}}">🎮</text>
+        <text wx:elif="{{order.status === 'completed'}}">🎉</text>
+        <text wx:elif="{{order.status === 'cancelled'}}">❌</text>
+      </view>
+      <text class="status-text">{{statusMap[order.status]}}</text>
+      <text class="status-desc" wx:if="{{order.status === 'pending'}}">请尽快完成支付，超时订单将自动取消</text>
+      <text class="status-desc" wx:elif="{{order.status === 'paid'}}">支付成功，等待打手接单中...</text>
+      <text class="status-desc" wx:elif="{{order.status === 'accepted'}}">打手已接单，护航进行中</text>
+      <text class="status-desc" wx:elif="{{order.status === 'completed'}}">护航已圆满完成</text>
+    </view>
+
+    <!-- 服务信息 -->
+    <view class="card info-card">
+      <view class="card-title">
+        <text class="card-title-bar"></text>
+        服务信息
+      </view>
+      <view class="info-row">
+        <text class="info-label">服务名称</text>
+        <text class="info-value">{{order.serviceName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">单价</text>
+        <text class="info-value price-color">¥{{order.unitPrice}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">数量</text>
+        <text class="info-value">{{order.quantity}}次</text>
+      </view>
+      <view class="info-row total-row">
+        <text class="info-label">实付金额</text>
+        <text class="info-value price-color total-amount">¥{{order.totalAmount}}</text>
+      </view>
+    </view>
+
+    <!-- 订单信息 -->
+    <view class="card info-card">
+      <view class="card-title">
+        <text class="card-title-bar"></text>
+        订单信息
+      </view>
+      <view class="info-row">
+        <text class="info-label">订单编号</text>
+        <view class="info-value copy-row" bindtap="onCopyOrderNo">
+          <text class="order-no-text ellipsis">{{order.orderNo}}</text>
+          <text class="copy-btn">复制</text>
+        </view>
+      </view>
+      <view class="info-row">
+        <text class="info-label">订单状态</text>
+        <text class="info-value status-text-value s-{{order.status}}">{{statusMap[order.status]}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.playerId}}">
+        <text class="info-label">接单打手</text>
+        <text class="info-value player-id">ID: {{order.playerId}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">游戏大区</text>
+        <text class="info-value">{{order.gameRegion || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">游戏ID</text>
+        <text class="info-value">{{order.gameId || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">联系方式</text>
+        <text class="info-value">{{order.contactInfo || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">备注</text>
+        <text class="info-value">{{order.remark || '无'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">创建时间</text>
+        <text class="info-value">{{order.createdAt}}</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="fixed-bottom-bar action-bar" wx:if="{{showActions}}">
+      <!-- 老板-待支付：取消+支付 -->
+      <block wx:if="{{userType === 'BOSS' && order.status === 'pending'}}">
+        <button class="btn btn-outline action-btn" bindtap="onCancel">取消订单</button>
+        <button class="btn btn-primary action-btn action-btn-primary" bindtap="onPay">立即支付</button>
+      </block>
+      <!-- 打手-待接单：接单 -->
+      <block wx:elif="{{userType === 'PLAYER' && order.status === 'paid' && !order.playerId}}">
+        <button class="btn btn-primary action-btn action-btn-full" bindtap="onAccept">⚔️ 我要接单</button>
+      </block>
+      <!-- 打手-进行中：完成 -->
+      <block wx:elif="{{userType === 'PLAYER' && order.status === 'accepted' && order.playerId}}">
+        <button class="btn btn-success action-btn action-btn-full" bindtap="onComplete">✓ 完成护航</button>
+      </block>
+    </view>
+    <view class="fixed-bottom-spacer" wx:if="{{showActions}}"></view>
+  </view>
+</view>

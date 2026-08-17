@@ -1,0 +1,236 @@
+/* 余额充值页 */
+
+/* 余额卡片 */
+.balance-card {
+  margin-bottom: var(--sp-3);
+  text-align: center;
+  padding: var(--sp-5) var(--sp-4);
+  background: linear-gradient(160deg, var(--surface) 0%, rgba(255, 107, 53, 0.08) 100%);
+  border: 1rpx solid rgba(255, 107, 53, 0.15);
+}
+
+.balance-label {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  margin-bottom: var(--sp-2);
+}
+
+.balance-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.balance-symbol {
+  font-size: var(--fs-xl);
+  color: var(--primary);
+  font-weight: 700;
+  margin-right: 6rpx;
+}
+
+.balance-num {
+  font-size: 88rpx;
+  font-weight: 800;
+  color: var(--text-1);
+  font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif;
+  letter-spacing: 2rpx;
+  line-height: 1.2;
+}
+
+/* 充值金额卡片 */
+.amount-card {
+  margin-bottom: var(--sp-3);
+}
+
+.section-title {
+  font-size: var(--fs-md);
+  color: var(--text-2);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1rpx solid var(--border);
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--sp-3);
+}
+
+.section-title-bar {
+  width: 8rpx;
+  height: 26rpx;
+  background: linear-gradient(180deg, var(--primary), var(--primary-2));
+  border-radius: var(--radius-full);
+  margin-right: 14rpx;
+}
+
+/* 金额宫格 */
+.amount-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+
+.amount-item {
+  flex: 1 1 calc(33.333% - var(--sp-2));
+  min-width: 180rpx;
+  max-width: 280rpx;
+  height: 100rpx;
+  background: var(--surface-2);
+  border: 2rpx solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  box-sizing: border-box;
+  transition: all 0.2s;
+}
+
+.amount-item:active {
+  opacity: 0.85;
+}
+
+.amount-item.active {
+  border-color: var(--primary);
+  background: rgba(255, 107, 53, 0.12);
+  box-shadow: 0 0 24rpx rgba(255, 107, 53, 0.2);
+}
+
+.amount-item-symbol {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.amount-item-num {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.amount-item.active .amount-item-symbol,
+.amount-item.active .amount-item-num {
+  color: var(--primary);
+}
+
+/* 自定义金额 */
+.amount-item.custom {
+  padding: 0 var(--sp-2);
+}
+
+.custom-input {
+  width: 100%;
+  text-align: center;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.amount-item.active .custom-input {
+  color: var(--primary);
+}
+
+.custom-placeholder {
+  color: var(--text-3);
+  font-size: var(--fs-md);
+  font-weight: 400;
+}
+
+/* 支付金额 */
+.pay-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-3) 0;
+  border-top: 1rpx dashed var(--border);
+  border-bottom: 1rpx dashed var(--border);
+  margin-bottom: var(--sp-4);
+}
+
+.pay-label {
+  font-size: var(--fs-md);
+  color: var(--text-2);
+}
+
+.pay-amount {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  color: var(--primary);
+}
+
+/* 充值按钮 */
+.recharge-btn {
+  width: 100%;
+  margin-bottom: var(--sp-2);
+}
+
+.recharge-tip {
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+/* 充值记录 */
+.record-card {
+  margin-bottom: var(--sp-3);
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-3) 0;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.record-no {
+  font-size: var(--fs-sm);
+  color: var(--text-1);
+  font-family: monospace;
+  max-width: 380rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record-time {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  margin-top: 6rpx;
+}
+
+.record-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.record-amount {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--success);
+  margin-right: var(--sp-2);
+}
+
+.record-status {
+  font-size: var(--fs-xs);
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-full);
+}
+
+.record-status.success {
+  color: var(--success);
+  background: rgba(52, 211, 153, 0.16);
+}
+
+.record-status.pending {
+  color: var(--warning);
+  background: rgba(245, 158, 11, 0.16);
+}

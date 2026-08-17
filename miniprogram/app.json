@@ -1,0 +1,49 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/login/account",
+    "pages/service-detail/service-detail",
+    "pages/order-create/order-create",
+    "pages/orders/orders",
+    "pages/order-detail/order-detail",
+    "pages/settings/settings",
+    "pages/profile/profile",
+    "pages/user/user",
+    "pages/recharge/recharge"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "三角洲护航",
+    "navigationBarBackgroundColor": "#0d0d18",
+    "backgroundColor": "#0d0d18",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#6d6d89",
+    "selectedColor": "#ff6b35",
+    "backgroundColor": "#0d0d18",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "static/p1A.jpg",
+        "selectedIconPath": "static/p1B.jpg",
+        "text": "服务大厅"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "iconPath": "static/p2A.jpg",
+        "selectedIconPath": "static/p2B.jpg",
+        "text": "我的订单"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "iconPath": "static/p3A.jpg",
+        "selectedIconPath": "static/p3B.jpg",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

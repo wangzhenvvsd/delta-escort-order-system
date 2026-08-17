@@ -1,0 +1,79 @@
+<view class="page">
+  <view class="loading" wx:if="{{!service}}">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:if="{{service}}" class="page-content">
+    <!-- 服务信息 -->
+    <view class="card card-press service-summary">
+      <image wx:if="{{service.icon}}" class="ss-icon" src="{{service.icon}}" mode="aspectFill" />
+      <view wx:else class="ss-icon ss-icon-placeholder">{{service.name[0] || '服'}}</view>
+      <view class="ss-info">
+        <text class="ss-name ellipsis">{{service.name}}</text>
+        <view class="ss-price">
+          <text class="price-symbol">¥</text>
+          <text class="ss-price-value">{{service.price}}</text>
+          <text class="ss-unit" wx:if="{{service.duration}}">/ {{service.duration}}分钟</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数量 -->
+    <view class="card form-section">
+      <view class="form-row">
+        <text class="form-label">购买数量</text>
+        <view class="stepper">
+          <view class="stepper-btn {{form.quantity <= 1 ? 'disabled' : ''}}" bindtap="onQuantityMinus">−</view>
+          <text class="stepper-value">{{form.quantity}}</text>
+          <view class="stepper-btn" bindtap="onQuantityPlus">+</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 表单 -->
+    <view class="card form-section">
+      <view class="form-title">
+        <text class="form-title-bar"></text>
+        游戏信息
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">游戏大区</text>
+        <picker mode="selector" range="{{regions}}" value="{{regionIndex}}" bindchange="onRegionChange">
+          <view class="picker-value {{regions[regionIndex] ? '' : 'picker-empty'}}">{{regions[regionIndex] || '请选择大区'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">游戏ID</text>
+        <input class="form-input" placeholder="请输入游戏ID" placeholder-class="input-placeholder"
+               value="{{form.gameId}}" bindinput="onGameIdInput" />
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">联系方式</text>
+        <input class="form-input" placeholder="手机号/微信号" placeholder-class="input-placeholder"
+               value="{{form.contactInfo}}" bindinput="onContactInput" />
+      </view>
+
+      <view class="form-row form-row-textarea">
+        <text class="form-label form-label-top">备注</text>
+        <textarea class="form-textarea" placeholder="选填，如有特殊需求请说明" placeholder-class="input-placeholder"
+                  value="{{form.remark}}" bindinput="onRemarkInput" />
+      </view>
+    </view>
+
+    <!-- 提交 -->
+    <view class="fixed-bottom-bar">
+      <view class="total-info">
+        <text class="total-label">合计</text>
+        <view class="total-price">
+          <text class="price-symbol">¥</text>
+          <text class="total-price-value">{{totalAmount}}</text>
+        </view>
+      </view>
+      <button class="submit-btn" bindtap="onSubmit">提交订单</button>
+    </view>
+    <view class="fixed-bottom-spacer"></view>
+  </view>
+</view>

@@ -1,0 +1,68 @@
+<view class="page">
+  <!-- 未登录 -->
+  <view class="empty" wx:if="{{needLogin}}">
+    <view class="empty-icon">🔐</view>
+    <view class="empty-text">请先登录查看订单</view>
+    <button class="btn btn-primary" style="margin-top:30rpx" bindtap="goLogin">去登录</button>
+  </view>
+
+  <view wx:else>
+    <!-- 状态筛选 -->
+    <scroll-view class="tab-bar" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="tab-list">
+        <view class="tab-item {{activeTab === item.key ? 'active' : ''}}" 
+              wx:for="{{userType === 'PLAYER' ? playerTabs : bossTabs}}" wx:key="key"
+              data-tab="{{item.key}}" bindtap="onTabTap">
+          {{item.name}}
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 订单列表 -->
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <view class="empty" wx:elif="{{orders.length === 0}}">
+      <view class="empty-icon">📋</view>
+      <view class="empty-text">暂无相关订单</view>
+    </view>
+
+    <view class="order-list" wx:else>
+      <view class="order-item card card-press" wx:for="{{orders}}" wx:key="id"
+            data-id="{{item.id}}" bindtap="onOrderTap">
+        <view class="order-header">
+          <text class="order-no">单号 {{item.orderNo}}</text>
+          <view class="order-status s-{{item.status}}">
+            <view class="status-dot"></view>
+            <block wx:if="{{item.status === 'pending'}}">待支付</block>
+            <block wx:elif="{{item.status === 'paid'}}">待接单</block>
+            <block wx:elif="{{item.status === 'accepted'}}">护航中</block>
+            <block wx:elif="{{item.status === 'completed'}}">已完成</block>
+            <block wx:elif="{{item.status === 'cancelled'}}">已取消</block>
+          </view>
+        </view>
+        <view class="order-body">
+          <image wx:if="{{item.icon}}" class="order-icon" src="{{item.icon}}" mode="aspectFill" />
+          <view wx:else class="order-icon order-icon-placeholder">{{item.serviceName[0] || '服'}}</view>
+          <view class="order-info">
+            <text class="order-service ellipsis">{{item.serviceName}}</text>
+            <text class="order-meta">🌍 {{item.gameRegion}} · 🔢 {{item.quantity}}次</text>
+          </view>
+          <view class="order-price">
+            <text class="price-symbol">¥</text>
+            <text>{{item.totalAmount}}</text>
+          </view>
+        </view>
+        <!-- 老板：付款按钮 -->
+        <view class="order-footer" wx:if="{{userType === 'BOSS' && item.status === 'pending'}}">
+          <button class="pay-btn" data-id="{{item.id}}" catchtap="onPay">立即支付</button>
+        </view>
+        <!-- 打手：完成按钮 -->
+        <view class="order-footer" wx:if="{{userType === 'PLAYER' && item.status === 'accepted'}}">
+          <button class="btn btn-success complete-btn" data-id="{{item.id}}" catchtap="onComplete">✓ 完成护航</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,201 @@
+/* 订单详情页 */
+
+.detail-box {
+  padding-top: var(--sp-3);
+}
+
+/* 状态卡 */
+.status-card {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-5) var(--sp-4);
+  text-align: center;
+  margin-bottom: var(--sp-3);
+  overflow: hidden;
+  border: 1rpx solid var(--border);
+}
+
+.status-glow {
+  position: absolute;
+  top: -100rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400rpx;
+  height: 300rpx;
+  background: radial-gradient(circle, currentColor 0%, transparent 70%);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.status-card.s-pending {
+  color: var(--warning);
+  border-color: rgba(251, 191, 36, 0.25);
+}
+
+.status-card.s-paid {
+  color: var(--info);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.status-card.s-accepted {
+  color: var(--primary);
+  border-color: rgba(255, 107, 53, 0.25);
+}
+
+.status-card.s-processing {
+  color: var(--primary);
+  border-color: rgba(255, 107, 53, 0.25);
+}
+
+.status-card.s-completed {
+  color: var(--success);
+  border-color: rgba(52, 211, 153, 0.25);
+}
+
+.status-icon {
+  font-size: 72rpx;
+  margin-bottom: var(--sp-2);
+}
+
+.status-text {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 800;
+  color: var(--text-1);
+  margin-bottom: 12rpx;
+  position: relative;
+}
+
+.status-desc {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  position: relative;
+}
+
+/* 信息卡片 */
+.info-card {
+  margin-bottom: var(--sp-3);
+  padding: var(--sp-4);
+}
+
+.card-title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: var(--sp-2);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1rpx solid var(--border);
+  display: flex;
+  align-items: center;
+}
+
+.card-title-bar {
+  width: 8rpx;
+  height: 28rpx;
+  background: linear-gradient(180deg, var(--primary), var(--primary-2));
+  border-radius: var(--radius-full);
+  margin-right: 14rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  gap: var(--sp-3);
+}
+
+.info-row:not(:last-child) {
+  border-bottom: 1rpx solid var(--border);
+}
+
+.info-label {
+  font-size: var(--fs-md);
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: var(--fs-md);
+  color: var(--text-1);
+  max-width: 460rpx;
+  text-align: right;
+  flex: 1;
+  min-width: 0;
+}
+
+.price-color {
+  color: var(--primary) !important;
+}
+
+.total-row {
+  padding: 24rpx 0;
+  border-bottom: none;
+  border-top: 1rpx solid var(--border);
+  margin-top: 8rpx;
+}
+
+.total-amount {
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+.order-no-text {
+  max-width: 300rpx;
+}
+
+.copy-btn {
+  color: var(--info);
+  font-size: var(--fs-xs);
+  padding: 4rpx 16rpx;
+  background: rgba(56, 189, 248, 0.12);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.status-text-value {
+  font-weight: 700;
+}
+
+.player-id {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* 状态色（文字标签） */
+.s-pending { color: var(--warning); }
+.s-paid { color: var(--info); }
+.s-accepted { color: var(--primary); }
+.s-processing { color: var(--primary); }
+.s-completed { color: var(--success); }
+.s-cancelled { color: var(--text-3); }
+.s-refunded { color: var(--text-3); }
+
+/* 操作按钮 */
+.action-bar {
+  gap: var(--sp-3);
+}
+
+.action-btn {
+  flex: 1;
+  padding: 0 var(--sp-3);
+  min-height: 88rpx;
+}
+
+.action-btn-primary {
+  flex: 1.4;
+}
+
+.action-btn-full {
+  width: 100%;
+  flex: none;
+}

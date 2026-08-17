@@ -1,0 +1,85 @@
+/* 设置页 */
+
+.page-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--text-1);
+  padding: 16rpx 0 var(--sp-3);
+}
+
+.section-title {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  padding: var(--sp-3) 4rpx var(--sp-2);
+  letter-spacing: 2rpx;
+}
+
+.menu-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+  margin-bottom: var(--sp-2);
+  cursor: pointer;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-icon-wrap {
+  width: 72rpx;
+  height: 72rpx;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--sp-3);
+  flex-shrink: 0;
+}
+
+.menu-icon {
+  font-size: 34rpx;
+}
+
+.menu-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-label {
+  display: block;
+  font-size: var(--fs-md);
+  color: var(--text-1);
+}
+
+.menu-desc {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  margin-top: 6rpx;
+}
+
+.menu-arrow-wrap {
+  flex-shrink: 0;
+}
+
+.menu-arrow {
+  font-size: 40rpx;
+  color: var(--text-3);
+}
+
+.logout-icon {
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.logout-card {
+  margin-top: var(--sp-2);
+}
+
+.logout-text {
+  color: var(--danger);
+}

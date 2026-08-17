@@ -1,0 +1,138 @@
+<view class="page">
+  <!-- 登录提醒 -->
+  <view class="login-tip" wx:if="{{showLoginTip}}">
+    <view class="login-tip-inner">
+      <text class="login-tip-icon">🔒</text>
+      <text class="login-tip-text">登录后即可体验护航服务</text>
+    </view>
+    <button class="login-tip-btn" bindtap="goLogin">去登录</button>
+    <text class="login-tip-close" bindtap="closeLoginTip">✕</text>
+  </view>
+
+  <!-- 角色标签 -->
+  <view class="role-bar">
+    <view class="role-tag role-{{userType}}">
+      <text wx:if="{{userType === 'BOSS'}}">👔 老板模式 · 服务大厅</text>
+      <text wx:else>⚔️ 打手模式 · 接单大厅</text>
+    </view>
+  </view>
+
+  <!-- ========== 老板模式：服务列表 ========== -->
+  <block wx:if="{{userType === 'BOSS'}}">
+    <!-- 搜索栏 -->
+    <view class="search-bar">
+      <view class="search-input-box">
+        <text class="search-icon">🔍</text>
+        <input class="search-input" placeholder="搜索护航 / 教学 / 任务服务..." 
+               placeholder-class="search-placeholder"
+               value="{{keyword}}" bindinput="onSearchInput" 
+               confirm-type="search" bindconfirm="onSearch" />
+        <text class="search-clear" wx:if="{{keyword}}" bindtap="onClearSearch">✕</text>
+      </view>
+    </view>
+
+    <!-- 分类标签 -->
+    <scroll-view class="category-bar" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="category-list">
+        <view class="category-item {{activeCategory === item.key ? 'active' : ''}}" 
+              wx:for="{{categories}}" wx:key="key"
+              data-category="{{item.key}}" bindtap="onCategoryTap">
+          <text class="category-emoji">
+            <block wx:if="{{item.key === ''}}">🏠</block>
+            <block wx:elif="{{item.key === 'escort'}}">🛡️</block>
+            <block wx:elif="{{item.key === 'coaching'}}">📖</block>
+            <block wx:elif="{{item.key === 'boss'}}">👹</block>
+            <block wx:elif="{{item.key === 'task'}}">📋</block>
+          </text>
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 服务列表 -->
+    <view class="service-list">
+      <view class="loading" wx:if="{{loading}}">
+        <text>加载中...</text>
+      </view>
+      <view class="empty" wx:elif="{{services.length === 0}}">
+        <view class="empty-icon">📦</view>
+        <view class="empty-text">暂无相关服务</view>
+      </view>
+      <view class="service-item card card-press" wx:for="{{services}}" wx:key="id"
+            data-id="{{item.id}}" bindtap="onServiceTap">
+        <view class="service-header">
+          <image wx:if="{{item.icon}}" class="service-icon" src="{{item.icon}}" mode="aspectFill" />
+          <view wx:else class="service-icon service-icon-placeholder">{{item.name[0] || '服'}}</view>
+          <view class="service-info">
+            <view class="service-name ellipsis">{{item.name}}</view>
+            <view class="service-meta">
+              <text class="tag tag-orange" wx:if="{{item.category === 'escort'}}">护航</text>
+              <text class="tag tag-blue" wx:if="{{item.category === 'coaching'}}">教学</text>
+              <text class="tag tag-green" wx:if="{{item.category === 'boss'}}">带打BOSS</text>
+              <text class="tag tag-warn" wx:if="{{item.category === 'task'}}">任务</text>
+              <text class="duration">⏱ {{item.duration}}分钟</text>
+            </view>
+          </view>
+        </view>
+        <view class="service-desc ellipsis-2" wx:if="{{item.description}}">{{item.description}}</view>
+        <view class="service-footer">
+          <view class="price">
+            <text class="price-symbol">¥</text>
+            <text class="price-value">{{item.price}}</text>
+          </view>
+          <view class="sales-info">
+            <text class="sales-text">🔥 已售 {{item.sales}}+</text>
+            <view class="buy-btn">立即下单</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ========== 打手模式：订单池 ========== -->
+  <block wx:if="{{userType === 'PLAYER'}}">
+    <view class="pool-header">
+      <view class="pool-title-wrap">
+        <text class="pool-title">🛡️ 待接订单池</text>
+        <text class="pool-count" wx:if="{{!loading && orderPool.length > 0}}">{{orderPool.length}} 单待接</text>
+      </view>
+      <text class="pool-refresh" bindtap="loadOrderPool">↻ 刷新</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <view class="empty" wx:elif="{{orderPool.length === 0}}">
+      <view class="empty-icon">🎉</view>
+      <view class="empty-text">暂无待接订单，请稍后再看</view>
+    </view>
+
+    <view class="order-pool-list" wx:else>
+      <view class="pool-item card card-press" wx:for="{{orderPool}}" wx:key="id">
+        <view class="pool-item-header">
+          <text class="pool-service ellipsis">{{item.serviceName}}</text>
+          <text class="pool-price">¥{{item.totalAmount}}</text>
+        </view>
+        <view class="pool-item-body">
+          <view class="pool-info-row">
+            <text class="pool-label">🌍 大区</text>
+            <text class="pool-val">{{item.gameRegion || '-'}}</text>
+          </view>
+          <view class="pool-info-row">
+            <text class="pool-label">🔢 数量</text>
+            <text class="pool-val">{{item.quantity}}次</text>
+          </view>
+          <view class="pool-info-row">
+            <text class="pool-label">📝 备注</text>
+            <text class="pool-val ellipsis">{{item.remark || '无'}}</text>
+          </view>
+        </view>
+        <view class="pool-item-footer">
+          <text class="pool-time">{{item.createdAt}}</text>
+          <button class="accept-btn" data-id="{{item.id}}" catchtap="onAcceptOrder">⚔️ 立即接单</button>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

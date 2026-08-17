@@ -1,0 +1,72 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:if="{{service}}" class="detail-content">
+    <!-- 服务头部 -->
+    <view class="detail-header">
+      <view class="detail-header-glow"></view>
+      <image wx:if="{{service.icon}}" class="detail-icon" src="{{service.icon}}" mode="aspectFill" />
+      <view wx:else class="detail-icon detail-icon-placeholder">{{service.name[0] || '服'}}</view>
+      <view class="detail-header-info">
+        <view class="detail-title">{{service.name}}</view>
+        <view class="detail-tags">
+          <text class="tag tag-orange" wx:if="{{service.category === 'escort'}}">护航</text>
+          <text class="tag tag-blue" wx:if="{{service.category === 'coaching'}}">教学</text>
+          <text class="tag tag-green" wx:if="{{service.category === 'boss'}}">带打BOSS</text>
+          <text class="tag tag-warn" wx:if="{{service.category === 'task'}}">任务</text>
+        </view>
+        <view class="detail-price">
+          <text class="price-symbol">¥</text>
+          <text class="price-value">{{service.price}}</text>
+          <text class="price-unit" wx:if="{{service.duration}}">/ 次</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 服务信息 -->
+    <view class="detail-section">
+      <view class="section-title">
+        <text class="section-title-bar"></text>
+        服务信息
+      </view>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="info-icon">⏱</text>
+          <text class="info-label">预计时长</text>
+          <text class="info-value">{{service.duration}}分钟</text>
+        </view>
+        <view class="info-item">
+          <text class="info-icon">🎮</text>
+          <text class="info-label">游戏模式</text>
+          <text class="info-value">{{service.gameMode || '全部模式'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-icon">🔥</text>
+          <text class="info-label">已售</text>
+          <text class="info-value">{{service.sales}}+</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 服务描述 -->
+    <view class="detail-section" wx:if="{{service.description}}">
+      <view class="section-title">
+        <text class="section-title-bar"></text>
+        服务描述
+      </view>
+      <view class="desc-text">{{service.description}}</view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="fixed-bottom-bar">
+      <view class="bottom-price">
+        <text class="price-symbol">¥</text>
+        <text class="price-value">{{service.price}}</text>
+      </view>
+      <button class="order-btn" bindtap="onOrderNow">立即下单</button>
+    </view>
+    <view class="fixed-bottom-spacer"></view>
+  </view>
+</view>

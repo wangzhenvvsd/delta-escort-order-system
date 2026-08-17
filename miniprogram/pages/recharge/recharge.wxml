@@ -1,0 +1,72 @@
+<view class="page">
+  <view class="page-content">
+
+    <!-- 当前余额 -->
+    <view class="card balance-card">
+      <view class="balance-label">当前余额（元）</view>
+      <view class="balance-value">
+        <text class="balance-symbol">¥</text>
+        <text class="balance-num">{{balance}}</text>
+      </view>
+    </view>
+
+    <!-- 充值金额 -->
+    <view class="card amount-card">
+      <view class="section-title">
+        <text class="section-title-bar"></text>
+        选择充值金额
+      </view>
+      <view class="amount-grid">
+        <view wx:for="{{amountOptions}}" wx:key="*this"
+              class="amount-item {{selectedAmount === item ? 'active' : ''}}"
+              data-amount="{{item}}"
+              bindtap="onSelectAmount">
+          <text class="amount-item-symbol">¥</text>
+          <text class="amount-item-num">{{item}}</text>
+        </view>
+        <view class="amount-item custom {{selectedAmount === 0 ? 'active' : ''}}">
+          <input class="custom-input"
+                 type="digit"
+                 placeholder="自定义"
+                 placeholder-class="custom-placeholder"
+                 value="{{customAmount}}"
+                 maxlength="8"
+                 bindinput="onCustomInput" />
+        </view>
+      </view>
+
+      <view class="pay-row">
+        <text class="pay-label">支付金额</text>
+        <text class="pay-amount">¥{{payAmount}}</text>
+      </view>
+
+      <button class="btn btn-primary recharge-btn" bindtap="onRecharge" loading="{{submitting}}" disabled="{{submitting}}">
+        立即充值
+      </button>
+      <view class="recharge-tip">充值将调起微信支付，请确认收款账户名称</view>
+    </view>
+
+    <!-- 充值记录 -->
+    <view class="card record-card" wx:if="{{records.length > 0}}">
+      <view class="section-title">
+        <text class="section-title-bar"></text>
+        充值记录
+      </view>
+      <view class="record-list">
+        <view class="record-item" wx:for="{{records}}" wx:key="id">
+          <view class="record-left">
+            <view class="record-no">{{item.rechargeNo}}</view>
+            <view class="record-time">{{item.timeText}}</view>
+          </view>
+          <view class="record-right">
+            <text class="record-amount">+¥{{item.amountText}}</text>
+            <text class="record-status {{item.status === 'success' ? 'success' : 'pending'}}">
+              {{item.status === 'success' ? '成功' : (item.status === 'pending' ? '待支付' : '失败')}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+  </view>
+</view>

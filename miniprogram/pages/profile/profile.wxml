@@ -1,0 +1,100 @@
+<view class="page">
+  <view class="page-content">
+  <!-- 查看模式 -->
+  <block wx:if="{{!editing}}">
+    <view class="card profile-card">
+      <view class="profile-avatar-section">
+        <view class="avatar-ring">
+          <image wx:if="{{avatar}}" class="profile-avatar" 
+                 src="{{avatar}}" 
+                 mode="aspectFill" />
+          <view wx:else class="profile-avatar placeholder-avatar">👤</view>
+        </view>
+        <view class="profile-name">{{nickname || '未设置'}}</view>
+        <view class="profile-role">{{roleName}}</view>
+      </view>
+    </view>
+
+    <view class="card info-section">
+      <view class="info-title">
+        <text class="info-title-bar"></text>
+        基本信息
+      </view>
+      <view class="info-row">
+        <text class="info-label">用户ID</text>
+        <text class="info-value user-id">{{userNo || '加载中...'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">昵称</text>
+        <text class="info-value">{{nickname || '未设置'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">手机号</text>
+        <text class="info-value">{{phone || '未绑定'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">余额</text>
+        <text class="info-value price">¥{{balance}}</text>
+      </view>
+    </view>
+
+    <view class="btn-area">
+      <button class="btn btn-primary edit-btn" bindtap="onEdit">✏️ 修改信息</button>
+    </view>
+  </block>
+
+  <!-- 编辑模式 -->
+  <block wx:else>
+    <!-- 头像编辑区域 -->
+    <view class="card profile-card">
+      <view class="profile-avatar-section">
+        <view class="avatar-edit-wrap" bindtap="onChooseAvatar">
+          <image wx:if="{{editAvatar}}" class="profile-avatar edit" 
+                 src="{{editAvatar}}" 
+                 mode="aspectFill" />
+          <view wx:else class="profile-avatar edit placeholder-avatar">👤</view>
+          <view class="avatar-edit-overlay" wx:if="{{uploading}}">
+            <view class="avatar-upload-spin"></view>
+          </view>
+          <view class="avatar-edit-overlay" wx:else>
+            <text class="avatar-edit-icon">📷</text>
+            <text class="avatar-edit-text">更换头像</text>
+          </view>
+        </view>
+        <view class="avatar-tip" wx:if="{{!uploading}}">点击头像从相册选择</view>
+        <view class="avatar-tip uploading-tip" wx:else>上传中...</view>
+      </view>
+    </view>
+
+    <view class="card form-section">
+      <view class="form-title">编辑个人信息</view>
+      
+      <view class="form-item">
+        <text class="form-label">昵称</text>
+        <input class="form-input" 
+               value="{{editNickname}}" 
+               placeholder="请输入昵称"
+               placeholder-class="input-placeholder"
+               maxlength="20"
+               bindinput="onNicknameInput" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">手机号</text>
+        <input class="form-input" 
+               value="{{editPhone}}" 
+               placeholder="请输入手机号"
+               placeholder-class="input-placeholder"
+               type="number"
+               maxlength="11"
+               bindinput="onPhoneInput" />
+      </view>
+    </view>
+
+    <view class="btn-area">
+      <button class="btn btn-success save-btn" bindtap="onSave" loading="{{saving}}" disabled="{{uploading}}">保存</button>
+      <button class="btn btn-ghost cancel-btn" bindtap="onCancel">取消</button>
+    </view>
+  </block>
+  </view>
+</view>

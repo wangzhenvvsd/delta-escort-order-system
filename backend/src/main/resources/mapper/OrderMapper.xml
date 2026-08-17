@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rygl.mapper.OrderMapper">
+
+    <resultMap id="orderMap" type="com.rygl.entity.Order">
+        <id column="id" property="id"/>
+        <result column="order_no" property="orderNo"/>
+        <result column="user_id" property="userId"/>
+        <result column="player_id" property="playerId"/>
+        <result column="service_id" property="serviceId"/>
+        <result column="service_name" property="serviceName"/>
+        <result column="unit_price" property="unitPrice"/>
+        <result column="quantity" property="quantity"/>
+        <result column="total_amount" property="totalAmount"/>
+        <result column="status" property="status"/>
+        <result column="game_region" property="gameRegion"/>
+        <result column="game_id" property="gameId"/>
+        <result column="contact_info" property="contactInfo"/>
+        <result column="remark" property="remark"/>
+        <result column="rating" property="rating"/>
+        <result column="review" property="review"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="player_nickname" property="playerNickname"/>
+        <result column="user_nickname" property="userNickname"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.rygl.entity.Order" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_order (order_no, user_id, service_id, service_name, unit_price,
+                             quantity, total_amount, status, game_region, game_id,
+                             contact_info, remark, created_at, updated_at)
+        VALUES (#{orderNo}, #{userId}, #{serviceId}, #{serviceName}, #{unitPrice},
+                #{quantity}, #{totalAmount}, #{status}, #{gameRegion}, #{gameId},
+                #{contactInfo}, #{remark}, NOW(), NOW())
+    </insert>
+
+    <select id="selectById" resultMap="orderMap">
+        SELECT * FROM t_order WHERE id = #{id}
+    </select>
+
+    <select id="selectByOrderNo" resultMap="orderMap">
+        SELECT * FROM t_order WHERE order_no = #{orderNo}
+    </select>
+
+    <select id="selectByUserId" resultMap="orderMap">
+        SELECT * FROM t_order WHERE user_id = #{userId}
+        <if test="status != null and status != ''">
+            AND status = #{status}
+        </if>
+        ORDER BY created_at DESC
+    </select>
+
+    <update id="updateStatus">
+        UPDATE t_order SET status = #{status}, updated_at = NOW() WHERE id = #{id}
+    </update>
+
+    <update id="updateById" parameterType="com.rygl.entity.Order">
+        UPDATE t_order
+        <set>
+            <if test="status != null">status = #{status},</if>
+            <if test="gameRegion != null">game_region = #{gameRegion},</if>
+            <if test="gameId != null">game_id = #{gameId},</if>
+            <if test="contactInfo != null">contact_info = #{contactInfo},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="rating != null">rating = #{rating},</if>
+            <if test="review != null">review = #{review},</if>
+            updated_at = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 获取可接单的订单池（已支付且无人接单） -->
+    <select id="selectAvailable" resultMap="orderMap">
+        SELECT * FROM t_order
+        WHERE status = #{status}
+        AND player_id IS NULL
+        ORDER BY created_at DESC
+    </select>
+
+    <!-- 获取打手的订单列表 -->
+    <select id="selectByPlayerId" resultMap="orderMap">
+        SELECT * FROM t_order WHERE player_id = #{playerId}
+        <if test="status != null and status != ''">
+            AND status = #{status}
+        </if>
+        ORDER BY created_at DESC
+    </select>
+
+    <!-- 检查打手是否有进行中的订单 -->
+    <select id="countActiveByPlayerId" resultType="int">
+        SELECT COUNT(1) FROM t_order
+        WHERE player_id = #{playerId}
+        AND status = 'accepted'
+    </select>
+
+    <!-- 打手接单 -->
+    <update id="acceptOrder">
+        UPDATE t_order SET player_id = #{playerId}, status = #{status}, updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 管理后台：全部订单（含老板/打手昵称） -->
+    <select id="selectAllForAdmin" resultMap="orderMap">
+        SELECT o.*,
+               u.nickname AS user_nickname,
+               p.nickname AS player_nickname
+        FROM t_order o
+        LEFT JOIN t_user u ON o.user_id = u.id
+        LEFT JOIN t_user p ON o.player_id = p.id
+        WHERE 1=1
+        <if test="status != null and status != ''">
+            AND o.status = #{status}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (o.order_no LIKE CONCAT('%', #{keyword}, '%')
+                 OR o.service_name LIKE CONCAT('%', #{keyword}, '%')
+                 OR u.nickname LIKE CONCAT('%', #{keyword}, '%')
+                 OR p.nickname LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+        ORDER BY o.created_at DESC
+    </select>
+</mapper>

@@ -1,0 +1,71 @@
+<view class="account-page">
+  <!-- 背景装饰 -->
+  <view class="bg-glow bg-glow-1"></view>
+  <view class="bg-glow bg-glow-2"></view>
+
+  <!-- 头部 -->
+  <view class="header-section">
+    <view class="header-logo">Δ</view>
+    <view class="header-title">{{isRegister ? '注册账号' : '账号密码登录'}}</view>
+    <view class="header-desc">{{isRegister ? '注册后可使用账号密码登录' : '使用已注册的账号登录'}}</view>
+  </view>
+
+  <!-- 表单 -->
+  <view class="form-section">
+    <view class="input-group">
+      <text class="input-label">用户名</text>
+      <view class="input-wrap">
+        <text class="input-prefix">👤</text>
+        <input class="account-input" 
+               placeholder="{{isRegister ? '请设置用户名（4-20位字母或数字）' : '请输入用户名'}}"
+               placeholder-class="input-placeholder"
+               value="{{username}}"
+               bindinput="onUsernameInput"
+               maxlength="20" />
+      </view>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">密码</text>
+      <view class="input-wrap">
+        <text class="input-prefix">🔒</text>
+        <input class="account-input" 
+               type="password"
+               placeholder="{{isRegister ? '请设置密码（至少6位）' : '请输入密码'}}"
+               placeholder-class="input-placeholder"
+               value="{{password}}"
+               bindinput="onPasswordInput"
+               maxlength="32" />
+      </view>
+    </view>
+
+    <view wx:if="{{isRegister}}" class="input-group">
+      <text class="input-label">确认密码</text>
+      <view class="input-wrap">
+        <text class="input-prefix">✅</text>
+        <input class="account-input" 
+               type="password"
+               placeholder="请再次输入密码"
+               placeholder-class="input-placeholder"
+               value="{{confirmPassword}}"
+               bindinput="onConfirmInput"
+               maxlength="32" />
+      </view>
+    </view>
+
+    <button class="submit-btn" 
+            bindtap="onSubmit"
+            loading="{{submitting}}"
+            disabled="{{submitting}}">
+      {{isRegister ? '注 册' : '登 录'}}
+    </button>
+  </view>
+
+  <!-- 底部切换 -->
+  <view class="toggle-section">
+    <text class="toggle-btn" bindtap="onToggleMode">
+      {{isRegister ? '已有账号？去登录' : '没有账号？去注册'}}
+    </text>
+    <text class="back-btn" bindtap="onBack">返回微信登录</text>
+  </view>
+</view>

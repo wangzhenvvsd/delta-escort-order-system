@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rygl.mapper.UserMapper">
+
+    <resultMap id="userMap" type="com.rygl.entity.User">
+        <id column="id" property="id"/>
+        <result column="openid" property="openid"/>
+        <result column="user_no" property="userNo"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="nickname" property="nickname"/>
+        <result column="avatar" property="avatar"/>
+        <result column="phone" property="phone"/>
+        <result column="balance" property="balance"/>
+        <result column="user_type" property="userType"/>
+        <result column="status" property="status"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <select id="selectByOpenid" resultMap="userMap">
+        SELECT * FROM t_user WHERE openid = #{openid}
+    </select>
+
+    <select id="selectById" resultMap="userMap">
+        SELECT * FROM t_user WHERE id = #{id}
+    </select>
+
+    <select id="selectByUsername" resultMap="userMap">
+        SELECT * FROM t_user WHERE username = #{username}
+    </select>
+
+    <select id="selectByUserNo" resultMap="userMap">
+        SELECT * FROM t_user WHERE user_no = #{userNo}
+    </select>
+
+    <insert id="insert" parameterType="com.rygl.entity.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_user (openid, user_no, username, password, nickname, avatar, phone, balance, user_type, status, created_at, updated_at)
+        VALUES (#{openid}, #{userNo}, #{username}, #{password}, #{nickname}, #{avatar}, #{phone}, #{balance}, #{userType}, #{status}, NOW(), NOW())
+    </insert>
+
+    <update id="updateById" parameterType="com.rygl.entity.User">
+        UPDATE t_user
+        <set>
+            <if test="userNo != null">user_no = #{userNo},</if>
+            <if test="nickname != null">nickname = #{nickname},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="balance != null">balance = #{balance},</if>
+            <if test="userType != null">user_type = #{userType},</if>
+            <if test="status != null">status = #{status},</if>
+            updated_at = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 管理后台：用户列表 -->
+    <select id="selectAllForAdmin" resultMap="userMap">
+        SELECT * FROM t_user WHERE 1=1
+        <if test="keyword != null and keyword != ''">
+            AND (nickname LIKE CONCAT('%', #{keyword}, '%') OR phone LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+        <if test="userType != null and userType != ''">
+            AND user_type = #{userType}
+        </if>
+        ORDER BY created_at DESC
+    </select>
+
+    <update id="updateStatus">
+        UPDATE t_user SET status = #{status}, updated_at = NOW() WHERE id = #{id}
+    </update>
+
+    <update id="updateBalance">
+        UPDATE t_user SET balance = #{balance}, updated_at = NOW() WHERE id = #{id}
+    </update>
+
+    <update id="addBalance">
+        UPDATE t_user SET balance = balance + #{amount}, updated_at = NOW() WHERE id = #{id}
+    </update>
+</mapper>

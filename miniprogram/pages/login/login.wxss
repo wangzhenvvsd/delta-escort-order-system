@@ -1,0 +1,215 @@
+/* 登录页 */
+
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0d0d18 0%, #14142a 55%, #1a1a33 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 140rpx;
+  padding-bottom: calc(80rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(80rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景装饰 */
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bg-glow-1 {
+  top: -160rpx;
+  left: -120rpx;
+  width: 520rpx;
+  height: 520rpx;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.14), transparent 70%);
+}
+
+.bg-glow-2 {
+  bottom: 0;
+  right: -160rpx;
+  width: 560rpx;
+  height: 560rpx;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.1), transparent 70%);
+}
+
+.bg-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1rpx, transparent 1rpx),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1rpx, transparent 1rpx);
+  background-size: 80rpx 80rpx;
+  pointer-events: none;
+}
+
+/* Logo区域 */
+.logo-section {
+  position: relative;
+  text-align: center;
+  margin-bottom: 100rpx;
+  z-index: 1;
+}
+
+.logo-box {
+  width: 168rpx;
+  height: 168rpx;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32rpx;
+  box-shadow: 0 16rpx 60rpx rgba(255, 107, 53, 0.45);
+  position: relative;
+}
+
+.logo-box::after {
+  content: '';
+  position: absolute;
+  inset: -10rpx;
+  border-radius: calc(var(--radius-lg) + 10rpx);
+  border: 2rpx solid rgba(255, 107, 53, 0.25);
+}
+
+.logo-text {
+  font-size: 88rpx;
+  color: #fff;
+  font-weight: 700;
+}
+
+.app-name {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: 16rpx;
+  letter-spacing: 2rpx;
+}
+
+.app-slogan {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  letter-spacing: 4rpx;
+}
+
+/* 登录区域（自适应宽度） */
+.login-section {
+  position: relative;
+  width: 84%;
+  max-width: 640rpx;
+  z-index: 1;
+}
+
+.wx-login-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #07c160, #00b050);
+  color: #fff;
+  border-radius: var(--radius-full);
+  padding: 30rpx;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18rpx;
+  border: none;
+  margin-bottom: var(--sp-3);
+  box-shadow: 0 10rpx 32rpx rgba(7, 193, 96, 0.35);
+  line-height: 1.6;
+}
+
+.wx-login-btn::after {
+  border: none;
+}
+
+.wx-login-btn[disabled] {
+  opacity: 0.6;
+}
+
+.wx-login-icon {
+  width: 48rpx;
+  height: 48rpx;
+  background: #fff;
+  color: #07c160;
+  border-radius: 50%;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.phone-login-btn {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text-1);
+  border: 1rpx solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 28rpx;
+  font-size: var(--fs-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin-bottom: 36rpx;
+  line-height: 1.6;
+}
+
+.phone-login-btn::after {
+  border: none;
+}
+
+.phone-icon {
+  font-size: 28rpx;
+}
+
+.agreement-text {
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+.link {
+  color: var(--primary);
+}
+
+/* 账号登录入口 */
+.account-login-entry {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40rpx;
+  gap: var(--sp-3);
+}
+
+.account-link {
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  padding: 10rpx;
+}
+
+.account-divider {
+  color: var(--border);
+  font-size: var(--fs-sm);
+}
+
+/* 跳过 */
+.skip-section {
+  margin-top: 70rpx;
+  z-index: 1;
+}
+
+.skip-btn {
+  color: var(--text-3);
+  font-size: var(--fs-md);
+  padding: 12rpx 32rpx;
+}
